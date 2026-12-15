@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import { Geist } from "next/font/google";
 import "./globals.css";
+
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 
 const TITLE = "Dipendra P. Yadav — Founder & Engineer";
 const DESCRIPTION =
@@ -41,7 +44,7 @@ export const viewport: Viewport = { themeColor: "#080f1a" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="h-full">
+    <html lang="en" className={`${geist.variable} h-full`}>
       <body className="min-h-full">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }} />
         {children}

@@ -1,10 +1,3 @@
-export const NAV_STATS = [
-  { value: '6+', label: 'Years in data engineering' },
-  { value: '3', label: 'Countries supported: US, Nepal, India' },
-  { value: 'iOS + Web', label: 'Native staff app and web platform' },
-  { value: '9+', label: 'AWS services in production' },
-] as const;
-
 export const BUILT = [
   { title: 'Queue and booking', body: 'Walk-in queue, appointments, a check-in kiosk and a lobby TV board, ranked server-side so every surface shows the same order.' },
   { title: 'One checkout', body: 'A single point of sale for restaurant, retail and services: card payments on Stripe Terminal readers, cash and payment-QR tenders, tips, receipts, and refunds with approver controls.' },
@@ -136,4 +129,16 @@ export const SKILLS = [
   { cat: 'ML Frameworks', items: ['TensorFlow', 'PyTorch', 'Scikit-learn', 'Statistical Modeling'] },
   { cat: 'BI / Viz', items: ['Tableau', 'Power BI', 'Recharts', 'Oracle Analytics Cloud'] },
   { cat: 'DevOps / Testing', items: ['Docker', 'Kubernetes', 'AWS ECS', 'Git', 'Agile/Scrum', 'Vitest', 'Playwright'] },
+] as const;
+
+export const CUSTOMERS = [
+  { name: 'iBrows Studio', where: 'Multi-location beauty brand · US' },
+  { name: 'Smile Kraft Orthodontic Studio', where: 'Kathmandu, Nepal' },
+  { name: 'DermaDent Hair Transplant Centre', where: 'Lalitpur, Nepal' },
+  { name: 'Migliore Beauty Parlour', where: 'Kathmandu, Nepal' },
+] as const;
+
+export const EDUCATION = [
+  { degree: 'M.S. Data Science', school: 'University of Texas at Austin', year: 'Aug 2025' },
+  { degree: 'B.S. Computer Engineering', school: 'Texas Tech University', year: 'May 2020' },
 ] as const;

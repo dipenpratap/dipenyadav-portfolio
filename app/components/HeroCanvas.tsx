@@ -138,7 +138,7 @@ export default function HeroCanvas() {
 
         ctx.font = '10px Arial, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillStyle = 'rgba(255,255,255,0.27)';
+        ctx.fillStyle = 'rgba(255,255,255,0.2)';
         ctx.fillText(label, x, y - 9);
       });
 
