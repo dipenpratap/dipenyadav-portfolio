@@ -1,303 +1,329 @@
 import Image from 'next/image';
-import type { ReactNode } from 'react';
-import { HeroCanvasLazy } from './components/HeroCanvasLazy';
-import { Interactions } from './components/Interactions';
-import { Nav } from './components/Nav';
+import type { CSSProperties, ReactNode } from 'react';
+import { ExternalArrow, NewTab } from './components/Arrow';
 import { EmailLink } from './components/EmailLink';
-import { PhoneMockup, PosMockup, QueueMockup } from './components/Mockups';
-import { AWS_CERTS, BUILT, COMPETENCIES, EXPERIENCE, HIGHLIGHTS, NAV_STATS, OTHER_CERTS, SKILLS } from './data';
+import { Cursor } from './components/Cursor';
+import { Interactions } from './components/Interactions';
+import { JourneySceneLazy } from './components/JourneySceneLazy';
+import { Nav } from './components/Nav';
+import { ProductStage } from './components/ProductStage';
+import { ScrollProgress } from './components/ScrollProgress';
+import { AWS_CERTS, BUILT, COMPETENCIES, CUSTOMERS, EDUCATION, EXPERIENCE, HIGHLIGHTS, OTHER_CERTS, SKILLS } from './data';
 
-const WRAP = 'mx-auto w-full max-w-[960px] px-4 sm:px-6';
-const BTN_PRIMARY = 'inline-block rounded-lg bg-brand-deep px-6 py-3 font-sans text-[13.5px] font-bold text-white hover:bg-[#a93226]';
-const BTN_GHOST = 'inline-block rounded-lg border border-white/30 px-6 py-3 font-sans text-[13.5px] font-semibold text-white/90 hover:border-white/60';
+const WRAP = 'mx-auto w-full max-w-[1040px] px-5 sm:px-8';
+const BTN = 'inline-flex items-center gap-2 rounded-lg px-5 py-3 text-[15px] font-semibold transition-colors';
+const BTN_PRIMARY = `${BTN} bg-brand-deep text-white hover:bg-[#a93226]`;
+const BTN_GHOST_DARK = `${BTN} border border-white/25 text-white hover:border-white/60 hover:bg-white/5`;
 
-function SectionLabel({ children }: { children: string }) {
+const HEADLINE = 'I build the software restaurants, shops and service businesses run on.';
+const cssVars = (v: Record<string, string | number>) => v as CSSProperties;
+
+function SectionHeading({ id, children, dark = false }: { id?: string; children: ReactNode; dark?: boolean }) {
   return (
-    <div data-reveal className="mb-10">
-      <h2 className="mb-2.5 font-sans text-[11px] font-bold tracking-[0.14em] text-brand-deep uppercase">{children}</h2>
-      <div className="h-px bg-gradient-to-r from-brand-deep via-gray-200 to-transparent" />
-    </div>
+    <h2 id={id} data-reveal className={`mb-10 text-[clamp(26px,3.6vw,36px)] leading-tight font-semibold tracking-[-0.02em] text-balance ${dark ? 'text-white' : 'text-gray-950'}`}>
+      {children}
+    </h2>
   );
 }
 
-function Card({ children, i = 0, className = '' }: { children: ReactNode; i?: number; className?: string }) {
+function External({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
   return (
-    <div data-reveal style={{ '--i': i } as React.CSSProperties} className={className}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
       {children}
-    </div>
+      <ExternalArrow />
+      <NewTab />
+    </a>
   );
 }
 
 export default function Home() {
   return (
     <>
-      <a href="#main" className="fixed top-2 left-2 z-[60] -translate-y-16 rounded-md bg-white px-4 py-2 font-sans text-sm font-bold text-ink focus:translate-y-0">
+      <a href="#main" className="fixed top-2 left-2 z-[60] -translate-y-16 rounded-md bg-white px-4 py-2 text-sm font-semibold text-ink focus:translate-y-0">
         Skip to content
       </a>
-      <Interactions />
       <Nav />
 
-      {/* HERO */}
-      <section id="top" data-glow className="relative flex min-h-svh items-center overflow-hidden bg-ink">
-        <HeroCanvasLazy />
-        <div className="hero-glow" aria-hidden="true" />
-        <div className={`${WRAP} relative z-10 pt-28 pb-20`}>
-          <div className="flex flex-col-reverse items-start gap-12 md:flex-row md:items-center md:justify-between">
-            <div className="min-w-0 flex-1">
-              <p className="mb-5 font-sans text-[11px] font-bold tracking-[0.14em] text-brand uppercase">Founder &amp; engineer</p>
-              <h1 className="mb-5 font-sans text-[clamp(32px,6vw,58px)] leading-[1.05] font-extrabold tracking-tight text-white">
-                I build the software that service businesses run on.
-              </h1>
-              <p className="mb-3 max-w-[34rem] text-base leading-relaxed text-white/75">
-                Founder of <a href="https://queuella.com" target="_blank" rel="noopener noreferrer" className="text-white underline decoration-white/40 underline-offset-4">Queuella</a>, a multi-tenant queue, booking and POS platform with a native iOS app.
-                Senior data engineer at Liberty Mutual, building regulated, enterprise-scale pipelines since 2021.
-              </p>
-              <p className="mb-9 font-sans text-[13px] text-white/60">Available for select roles &amp; advisory.</p>
+      <Interactions />
+      <ScrollProgress />
+      <Cursor />
 
-              <dl className="mb-9 grid max-w-[34rem] grid-cols-2 gap-3 sm:grid-cols-4">
-                {NAV_STATS.map((s) => (
-                  <div key={s.label} className="flex flex-col rounded-xl border border-white/10 bg-white/5 p-3.5">
-                    <dt className="order-2 mt-1.5 font-sans text-[11px] leading-snug text-white/65">{s.label}</dt>
-                    <dd className="font-sans text-xl leading-none font-extrabold sm:text-2xl tracking-tight text-white">{s.value}</dd>
+      {/* HERO: data stack → Queuella floor, scroll-driven WebGL */}
+      <div id="top" data-scroll-progress data-glow className="journey relative h-[360svh] bg-ink" style={cssVars({ '--p': 0 })}>
+        <div className="sticky top-0 h-svh overflow-hidden">
+          <JourneySceneLazy />
+          <div className="hero-veil" aria-hidden="true" />
+          <div className="hero-glow" aria-hidden="true" />
+
+          <section aria-label="Introduction" className="journey-hero absolute inset-0 z-10 flex items-center">
+            <div className={`${WRAP} pt-20`}>
+              <div className="flex flex-col-reverse items-start gap-10 md:flex-row md:items-center md:justify-between">
+                <div className="min-w-0 flex-1">
+                  <h1 className="mb-7 max-w-[18ch] text-[clamp(38px,6.4vw,72px)] leading-[1.02] font-semibold tracking-[-0.035em] text-white [perspective:600px]">
+                    {HEADLINE.split(' ').map((w, i) => (
+                      <span key={i}>
+                        <span className="word" style={cssVars({ '--w': i })}>{w}</span>{' '}
+                      </span>
+                    ))}
+                  </h1>
+                  <p className="fade-up mb-4 max-w-[36rem] text-[18px] leading-relaxed text-white/80" style={cssVars({ '--d': 700 })}>
+                    I&rsquo;m Dipendra Yadav, founder of{' '}
+                    <a href="https://queuella.com" target="_blank" rel="noopener noreferrer" className="font-medium text-white underline decoration-white/40 hover:decoration-white">
+                      Queuella<NewTab />
+                    </a>
+                    : checkout, bookings and queues on one platform, with a native iOS app. I&rsquo;m also a senior data engineer at Liberty Mutual, building regulated, enterprise-scale pipelines since 2021.
+                  </p>
+                  <p className="fade-up mb-10 text-[15px] text-white/65" style={cssVars({ '--d': 850 })}>Available for select roles and advisory.</p>
+                  <div className="fade-up flex flex-wrap gap-3" style={cssVars({ '--d': 1000 })}>
+                    <a data-magnetic="0.3" href="#queuella" className={BTN_PRIMARY}>See the Queuella case study</a>
+                    <a data-magnetic="0.3" href="#contact" className={BTN_GHOST_DARK}>Get in touch</a>
                   </div>
-                ))}
-              </dl>
+                </div>
 
-              <div className="flex flex-wrap gap-3">
-                <a data-magnetic="0.3" href="#queuella" className={BTN_PRIMARY}>See the Queuella case study</a>
-                <a data-magnetic="0.3" href="#contact" className={BTN_GHOST}>Get in touch</a>
+                <figure className="fade-up flex shrink-0 flex-col items-center gap-3 self-center" style={cssVars({ '--d': 500 })}>
+                  <div data-tilt className="size-36 overflow-hidden rounded-full border border-white/15 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.6)] sm:size-52 md:size-60">
+                    <Image
+                      src="/headshot.jpg"
+                      alt="Dipendra P. Yadav"
+                      width={900}
+                      height={1200}
+                      priority
+                      sizes="(min-width: 768px) 240px, (min-width: 640px) 208px, 144px"
+                      className="size-full object-cover object-[50%_18%]"
+                    />
+                  </div>
+                  <figcaption className="text-[14px] text-white/70">
+                    <span className="font-semibold text-white/90">Dipendra P. Yadav</span> · Round Rock, TX
+                  </figcaption>
+                </figure>
               </div>
             </div>
+          </section>
 
-            <div className="flex shrink-0 flex-col items-center gap-3.5 self-center">
-              <div className="size-44 overflow-hidden rounded-full border-[3px] border-white/15 shadow-[0_0_0_1px_rgba(192,57,43,0.35),0_24px_60px_rgba(0,0,0,0.55)] sm:size-56 md:size-64">
-                <Image
-                  src="/headshot.jpg"
-                  alt="Dipendra P. Yadav"
-                  width={900}
-                  height={1200}
-                  priority
-                  sizes="(min-width: 768px) 256px, (min-width: 640px) 224px, 176px"
-                  className="size-full object-cover object-[50%_18%]"
-                />
-              </div>
-              <p className="font-sans text-[12.5px] font-bold text-white/80">Dipendra P. Yadav <span className="font-normal text-white/60">· Georgetown, TX</span></p>
-            </div>
+          <div className="scroll-cue absolute inset-x-0 bottom-8 z-10 flex justify-center text-[13px] text-white/60" aria-hidden="true">
+            <span className="flex flex-col items-center gap-2">Scroll<svg width="14" height="20" viewBox="0 0 14 20" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="1" y="1" width="12" height="18" rx="6" /><path d="M7 5v4" strokeLinecap="round" /></svg></span>
+          </div>
+
+          <div className={`journey-caption-1 pointer-events-none absolute inset-x-0 top-[18%] z-10 ${WRAP}`}>
+            <p className="max-w-[22ch] text-[clamp(28px,4.4vw,52px)] leading-[1.08] font-semibold tracking-[-0.03em] text-white">
+              Six years of data pipelines on AWS&hellip;
+            </p>
+            <p className="mt-4 max-w-[34rem] text-[17px] leading-relaxed text-white/70">Kafka, Spark, Glue, EMR, Redshift: the tools I&rsquo;ve built regulated, auditable data systems with.</p>
+          </div>
+
+          <div className={`journey-caption-2 absolute inset-x-0 top-[11%] md:top-[12%] z-10 ${WRAP}`}>
+            <p className="max-w-[22ch] text-[clamp(28px,4.4vw,52px)] leading-[1.08] font-semibold tracking-[-0.03em] text-white">
+              &hellip;became a product that runs the floor.
+            </p>
+            <p className="mt-4 mb-7 max-w-[34rem] text-[17px] leading-relaxed text-white/75">
+              Queuella: guests check in, get served and pay, and every screen sees the same live queue.
+            </p>
+            <a data-magnetic="0.3" href="#queuella" className={BTN_PRIMARY}>See how it works</a>
           </div>
         </div>
-      </section>
+      </div>
 
       <main id="main">
         {/* QUEUELLA CASE STUDY */}
-        <section id="queuella" className="bg-ink py-20 text-white">
+        <section id="queuella" aria-labelledby="queuella-title" className="overflow-x-clip border-t border-white/5 bg-ink pt-24 pb-28 text-white">
           <div className={WRAP}>
-            <div data-reveal className="mb-10">
-              <p className="mb-2.5 font-sans text-[11px] font-bold tracking-[0.14em] text-brand uppercase">Case study · 2024 – Present</p>
-              <div className="h-px bg-gradient-to-r from-brand via-white/15 to-transparent" />
-            </div>
+            <p data-reveal className="mb-3 text-[14px] text-white/60 tnum">Case study · 2024 – present</p>
+            <h2 id="queuella-title" data-reveal className="mb-12 max-w-[24ch] text-[clamp(30px,4.6vw,48px)] leading-[1.08] font-semibold tracking-[-0.025em] text-balance">
+              Queuella: checkout, bookings and queues for restaurants, retail and services.
+            </h2>
 
-            <Card>
-              <h2 className="mb-5 max-w-[40rem] font-sans text-[clamp(26px,4.5vw,40px)] leading-tight font-extrabold tracking-tight">
-                Queuella: one platform for the waiting room, the booking calendar and the till.
-              </h2>
-            </Card>
-
-            <div className="mb-14 grid gap-8 md:grid-cols-2">
-              <Card i={1}>
-                <h3 className="mb-2 font-sans text-[11px] font-bold tracking-[0.12em] text-brand uppercase">The problem</h3>
-                <p className="leading-relaxed text-white/75">
-                  Small service businesses juggle a paper list, a booking tool, a card reader and a messaging app. Guests do not know how long they will wait, and staff re-key the same
+            <div className="mb-8 grid gap-10 md:grid-cols-2">
+              <div data-reveal>
+                <h3 className="mb-3 text-[17px] font-semibold">The problem</h3>
+                <p className="max-w-prose text-[16px] leading-relaxed text-white/75">
+                  Small businesses juggle a paper list, a booking tool, a card reader and a messaging app. Guests do not know how long they will wait, and staff re-key the same
                   information in three places. Most tools also assume one country and one tax regime.
                 </p>
-              </Card>
-              <Card i={2}>
-                <h3 className="mb-2 font-sans text-[11px] font-bold tracking-[0.12em] text-brand uppercase">What I did</h3>
-                <p className="leading-relaxed text-white/75">
-                  Designed, built and operate the whole thing: product, web platform, native iOS app, payments, cloud infrastructure and the security program. One engineer, shipped in production.
+              </div>
+              <div data-reveal style={cssVars({ '--i': 1 })}>
+                <h3 className="mb-3 text-[17px] font-semibold">What I did</h3>
+                <p className="max-w-prose text-[16px] leading-relaxed text-white/75">
+                  Designed, built and operate the whole thing: product, web platform, native iOS app, payments, cloud infrastructure and the security program. One engineer directing an
+                  AI-assisted workflow, shipped in production.
                 </p>
-              </Card>
+              </div>
             </div>
 
-            <div className="mb-14 grid items-start gap-5 md:grid-cols-[1.3fr_1fr_0.7fr]">
-              <Card i={0}><div data-tilt><QueueMockup /></div></Card>
-              <Card i={1}><div data-tilt><PosMockup /></div></Card>
-              <Card i={2}><div data-tilt><PhoneMockup /></div></Card>
-            </div>
-            <p className="-mt-10 mb-14 font-sans text-[11px] text-white/55">Illustrative UI built for this page. No real customer data.</p>
+          </div>
+          <div className={WRAP}>
+            <ProductStage />
+            <p className="mb-24 text-[13px] text-white/55">Illustrative UI built for this page. No real customer data.</p>
+          </div>
+          <div className={WRAP}>
 
-            <h3 className="sr-only">What was built</h3>
-            <ul className="mb-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {BUILT.map((b, i) => (
-                <li key={b.title}>
-                  <Card i={i % 3} className="h-full">
-                    <div data-tilt className="h-full rounded-xl border border-white/10 bg-white/5 p-5">
-                      <h4 className="mb-2 font-sans text-[15px] font-bold">{b.title}</h4>
-                      <p className="text-[14px] leading-relaxed text-white/70">{b.body}</p>
-                    </div>
-                  </Card>
+            <h3 data-reveal className="mb-6 text-[20px] font-semibold tracking-[-0.01em]">In production</h3>
+            <ul className="mb-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {CUSTOMERS.map((c, i) => (
+                <li key={c.name} data-reveal style={cssVars({ '--i': i })}>
+                  <div data-tilt className="glass-card h-full p-5">
+                    <span className="mb-4 flex items-center gap-2 text-[12px] font-medium text-brand">
+                      <span className="pulse size-1.5 rounded-full bg-brand" aria-hidden="true" />
+                      Live
+                    </span>
+                    <p className="text-[16px] font-semibold">{c.name}</p>
+                    <p className="mt-1 text-[14px] text-white/60">{c.where}</p>
+                  </div>
                 </li>
               ))}
             </ul>
 
-            <Card>
-              <h3 className="mb-4 font-sans text-[11px] font-bold tracking-[0.12em] text-brand uppercase">Engineering highlights</h3>
-              <ul className="mb-10 space-y-3">
-                {HIGHLIGHTS.map((h) => (
-                  <li key={h} className="flex gap-3 text-[14.5px] leading-relaxed text-white/80">
-                    <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-brand" />
-                    {h}
-                  </li>
-                ))}
-              </ul>
-              <a data-magnetic="0.3" href="https://queuella.com" target="_blank" rel="noopener noreferrer" className={BTN_PRIMARY}>
-                Visit queuella.com <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </Card>
+            <h3 data-reveal className="mb-6 text-[20px] font-semibold tracking-[-0.01em]">What I built</h3>
+            <dl className="mb-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {BUILT.map((b, i) => (
+                <div key={b.title} data-reveal style={cssVars({ '--i': i % 3 })}>
+                  <div data-tilt className="glass-card h-full p-6">
+                    <dt className="mb-2 text-[16px] font-semibold">{b.title}</dt>
+                    <dd className="text-[15px] leading-relaxed text-white/70">{b.body}</dd>
+                  </div>
+                </div>
+              ))}
+            </dl>
+
+            <h3 data-reveal className="mb-6 text-[20px] font-semibold tracking-[-0.01em]">Engineering</h3>
+            <ul className="mb-12 max-w-[46rem] space-y-3.5">
+              {HIGHLIGHTS.map((h, i) => (
+                <li key={h} data-reveal style={cssVars({ '--i': i })} className="flex gap-3 text-[16px] leading-relaxed text-white/80">
+                  <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-brand" />
+                  {h}
+                </li>
+              ))}
+            </ul>
+            <div data-reveal className="flex flex-wrap gap-3">
+              <span data-magnetic="0.3" className="inline-block"><External href="https://queuella.com" className={BTN_PRIMARY}>Visit queuella.com</External></span>
+              <a data-magnetic="0.3" href="#contact" className={BTN_GHOST_DARK}>Talk to me about it</a>
+            </div>
           </div>
         </section>
 
-        {/* COMPETENCIES */}
-        <section className={`${WRAP} pt-20 pb-12`} aria-label="Core competencies">
-          <SectionLabel>Core Competencies</SectionLabel>
-          <ul className="flex flex-wrap gap-2.5">
-            {COMPETENCIES.map((s, i) => (
-              <li key={s} data-reveal style={{ '--i': i } as React.CSSProperties}>
-                <span className="inline-block rounded-full border border-gray-200 bg-white px-4 py-1.5 font-sans text-[13px] text-gray-700 transition-colors hover:border-brand-deep hover:bg-brand-deep hover:text-white">{s}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
         {/* EXPERIENCE */}
-        <section id="experience" className={`${WRAP} py-12`}>
-          <SectionLabel>Professional Experience</SectionLabel>
-          <p data-reveal className="mb-8 max-w-[40rem] text-[15px] leading-relaxed text-gray-700">
+        <section id="experience" aria-labelledby="experience-title" className={`${WRAP} pt-24 pb-16`}>
+          <SectionHeading id="experience-title">Experience</SectionHeading>
+          <p data-reveal className="-mt-4 mb-12 max-w-prose text-[17px] leading-relaxed text-gray-700">
             Founder first, with a data-engineering career underneath it: years of building pipelines that regulated businesses can audit.
           </p>
-          <ol className="relative space-y-8 pl-8 before:absolute before:top-2 before:bottom-0 before:left-[6px] before:w-px before:bg-gradient-to-b before:from-brand-deep before:to-gray-200">
-            {EXPERIENCE.map((exp, i) => (
-              <li key={exp.title + exp.company} className="relative">
-                <span aria-hidden="true" className={`absolute top-5 -left-8 size-[13px] rounded-full border-2 ${i === 0 ? 'border-brand-deep bg-brand-deep ring-4 ring-brand-deep/15' : 'border-gray-300 bg-white'}`} />
-                <Card>
-                  <article className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-                    <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
-                      <div>
-                        <h3 className="font-sans text-[16px] font-bold text-gray-900">{exp.title}</h3>
-                        {'href' in exp ? (
-                          <a href={exp.href} target="_blank" rel="noopener noreferrer" className="mt-0.5 block font-sans text-[13.5px] font-semibold text-brand-deep">{exp.company} ↗</a>
-                        ) : (
-                          <p className="mt-0.5 font-sans text-[13.5px] font-semibold text-brand-deep">{exp.company}</p>
-                        )}
-                      </div>
-                      <p className="font-sans text-[12px] text-gray-600">{exp.period}<br /><span className="text-gray-500">{exp.location}</span></p>
-                    </div>
-                    <ul className="space-y-2">
-                      {exp.bullets.map((b) => (
-                        <li key={b} className="flex gap-2.5 text-[14px] leading-relaxed text-gray-700">
-                          <span aria-hidden="true" className="mt-2.5 size-1 shrink-0 rounded-full bg-brand-deep" />{b}
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                </Card>
+          <ol className="border-t border-gray-200">
+            {EXPERIENCE.map((exp) => (
+              <li key={exp.title + exp.company} data-reveal className="grid gap-x-10 gap-y-3 border-b border-gray-200 py-8 md:grid-cols-[15rem_1fr]">
+                <div>
+                  <p className="text-[14px] font-medium text-gray-900 tnum">{exp.period}</p>
+                  <p className="mt-0.5 text-[14px] text-gray-600">{exp.location}</p>
+                </div>
+                <div>
+                  <h3 className="text-[18px] font-semibold tracking-[-0.01em] text-gray-950">{exp.title}</h3>
+                  {'href' in exp ? (
+                    <External href={exp.href} className="mt-0.5 inline-flex items-center gap-1 text-[15px] font-medium text-brand-deep hover:underline">{exp.company}</External>
+                  ) : (
+                    <p className="mt-0.5 text-[15px] font-medium text-brand-deep">{exp.company}</p>
+                  )}
+                  <ul className="mt-4 max-w-prose space-y-2">
+                    {exp.bullets.map((b) => (
+                      <li key={b} className="flex gap-3 text-[15.5px] leading-relaxed text-gray-700">
+                        <span aria-hidden="true" className="mt-[0.65em] size-1 shrink-0 rounded-full bg-gray-400" />
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </li>
             ))}
           </ol>
         </section>
 
         {/* SKILLS */}
-        <section id="skills" className="bg-white py-16">
-          <div className={WRAP}>
-            <SectionLabel>Technical Skills</SectionLabel>
-            <div className="grid gap-7">
-              {SKILLS.map(({ cat, items }, i) => (
-                <Card key={cat} i={i % 4}>
-                  <h3 className="mb-2.5 font-sans text-[11px] font-bold tracking-[0.1em] text-gray-600 uppercase">{cat}</h3>
-                  <ul className="flex flex-wrap gap-2">
-                    {items.map((item) => (
-                      <li key={item} className="rounded-md border border-gray-200 bg-gray-100 px-2.5 py-1 font-sans text-[12.5px] text-gray-800">{item}</li>
-                    ))}
-                  </ul>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* EDUCATION */}
-        <section id="education" className={`${WRAP} py-20`}>
-          <SectionLabel>Education</SectionLabel>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {[
-              { degree: 'M.S. Data Science', school: 'University of Texas at Austin', year: 'Aug 2025', primary: true },
-              { degree: 'B.S. Computer Engineering', school: 'Texas Tech University', year: 'May 2020', primary: false },
-            ].map((e, i) => (
-              <Card key={e.degree} i={i}>
-                <div className={`rounded-2xl border p-6 ${e.primary ? 'border-transparent bg-ink text-white' : 'border-gray-200 bg-white'}`}>
-                  <p className="mb-1 font-sans text-[15px] font-bold">{e.degree}</p>
-                  <p className={`mb-3 font-sans text-[13px] ${e.primary ? 'text-white/70' : 'text-gray-600'}`}>{e.school}</p>
-                  <span className={`font-sans text-[12px] font-bold ${e.primary ? 'text-brand' : 'text-brand-deep'}`}>{e.year}</span>
-                </div>
-              </Card>
+        <section id="skills" aria-labelledby="skills-title" className={`${WRAP} py-16`}>
+          <SectionHeading id="skills-title">Skills</SectionHeading>
+          <p data-reveal className="-mt-4 mb-10 max-w-[48rem] text-[17px] leading-relaxed text-gray-700">{COMPETENCIES.join(' · ')}</p>
+          <dl className="grid border-t border-gray-200 md:grid-cols-2 md:gap-x-12">
+            {SKILLS.map(({ cat, items }) => (
+              <div key={cat} data-reveal className="grid grid-cols-[9rem_1fr] gap-4 border-b border-gray-200 py-4">
+                <dt className="text-[14px] font-semibold text-gray-900">{cat}</dt>
+                <dd className="text-[14.5px] leading-relaxed text-gray-700">{items.join(', ')}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </section>
 
-        {/* CERTIFICATIONS */}
-        <section id="certifications" className="bg-white pt-4 pb-20">
-          <div className={WRAP}>
-            <SectionLabel>Certifications &amp; Coursework</SectionLabel>
-            <div className="mb-9 grid gap-4 sm:grid-cols-2">
-              {AWS_CERTS.map((c, i) => (
-                <Card key={c.name} i={i}>
-                  <a href={c.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-2xl bg-ink p-5 shadow-md transition-transform hover:-translate-y-1">
-                    <Image src={c.img} alt="" width={72} height={72} className="size-[72px] shrink-0 object-contain" />
+        {/* EDUCATION & CERTIFICATIONS */}
+        <section id="education" aria-labelledby="education-title" className={`${WRAP} pt-16 pb-28`}>
+          <SectionHeading id="education-title">Education and certifications</SectionHeading>
+          <div className="grid gap-14 md:grid-cols-2">
+            <div data-reveal>
+              <h3 className="mb-4 text-[15px] font-semibold text-gray-900">Degrees</h3>
+              <ul className="border-t border-gray-200">
+                {EDUCATION.map((e) => (
+                  <li key={e.degree} className="flex items-baseline justify-between gap-4 border-b border-gray-200 py-4">
                     <span>
-                      <span className="block font-sans text-[13.5px] leading-snug font-bold text-white">{c.name}<span className="sr-only"> (opens in a new tab)</span></span>
-                      <span className="mt-1 block font-sans text-[12px] text-white/65">Amazon Web Services · {c.issued}</span>
+                      <span className="block text-[16px] font-semibold text-gray-950">{e.degree}</span>
+                      <span className="block text-[14px] text-gray-600">{e.school}</span>
                     </span>
-                  </a>
-                </Card>
-              ))}
+                    <span className="shrink-0 text-[14px] text-gray-600 tnum">{e.year}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <h3 className="mt-10 mb-4 text-[15px] font-semibold text-gray-900">AWS</h3>
+              <ul className="border-t border-gray-200">
+                {AWS_CERTS.map((c) => (
+                  <li key={c.name} className="border-b border-gray-200">
+                    <a href={c.href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 py-4">
+                      <Image src={c.img} alt="" width={48} height={48} className="size-12 shrink-0 object-contain" />
+                      <span className="min-w-0">
+                        <span className="flex items-center gap-1.5 text-[15px] font-semibold text-gray-950 group-hover:underline">
+                          {c.name}
+                          <ExternalArrow className="size-3.5 shrink-0 text-gray-500" />
+                          <NewTab />
+                        </span>
+                        <span className="block text-[14px] text-gray-600 tnum">{c.issued}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-              {OTHER_CERTS.map((c, i) => (
-                <li key={c.name}>
-                  <Card i={i % 3}>
-                    <div className="rounded-lg border border-gray-200 bg-gray-50 px-4 py-3">
-                      <span className="font-sans text-[10.5px] font-bold tracking-widest text-brand-deep uppercase">{c.issuer}</span>
-                      <p className="mt-1 font-sans text-[13px] leading-snug font-semibold text-gray-900">{c.name}</p>
-                      <p className="mt-1 font-sans text-[11.5px] text-gray-600">Issued {c.issued}</p>
-                    </div>
-                  </Card>
-                </li>
-              ))}
-            </ul>
+
+            <div data-reveal style={cssVars({ '--i': 1 })}>
+              <h3 className="mb-4 text-[15px] font-semibold text-gray-900">Coursework and other certificates</h3>
+              <ul className="border-t border-gray-200">
+                {OTHER_CERTS.map((c) => (
+                  <li key={c.name} className="flex items-baseline justify-between gap-4 border-b border-gray-200 py-3">
+                    <span>
+                      <span className="block text-[15px] text-gray-950">{c.name}</span>
+                      <span className="block text-[13px] text-gray-600">{c.issuer}</span>
+                    </span>
+                    <span className="shrink-0 text-[13px] text-gray-600 tnum">{c.issued}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
         {/* CONTACT */}
-        <section id="contact" className="bg-ink py-24">
+        <section id="contact" aria-labelledby="contact-title" className="bg-ink py-28">
           <div className={`${WRAP} text-center`}>
-            <Card>
-              <h2 className="mb-4 font-sans text-[clamp(28px,5vw,46px)] leading-tight font-extrabold tracking-tight text-white">Let&rsquo;s talk.</h2>
-              <p className="mx-auto mb-10 max-w-[28rem] leading-relaxed text-white/70">
-                Available for select roles and advisory: product-minded engineering, data platforms and early-stage SaaS.
-              </p>
-              <div className="flex flex-wrap justify-center gap-3">
-                <EmailLink className={`${BTN_PRIMARY} break-all`} />
-                <a data-magnetic="0.35" href="https://github.com/dipenpratap" target="_blank" rel="noopener noreferrer" className={BTN_GHOST}>GitHub ↗</a>
-                <a data-magnetic="0.35" href="https://queuella.com" target="_blank" rel="noopener noreferrer" className={BTN_GHOST}>queuella.com ↗</a>
-              </div>
-            </Card>
+            <h2 id="contact-title" data-reveal className="mb-4 text-[clamp(30px,5vw,48px)] leading-tight font-semibold tracking-[-0.025em] text-white">Let&rsquo;s talk.</h2>
+            <p data-reveal className="mx-auto mb-10 max-w-[30rem] text-[17px] leading-relaxed text-white/75">
+              Available for select roles and advisory: product-minded engineering, data platforms and early-stage SaaS.
+            </p>
+            <div data-reveal className="flex flex-wrap justify-center gap-3">
+              <EmailLink className={`${BTN_PRIMARY} break-all`} />
+              <span data-magnetic="0.35" className="inline-block"><External href="https://www.linkedin.com/in/dipendra-yadav/" className={BTN_GHOST_DARK}>LinkedIn</External></span>
+              <span data-magnetic="0.35" className="inline-block"><External href="https://github.com/dipenpratap" className={BTN_GHOST_DARK}>GitHub</External></span>
+              <span data-magnetic="0.35" className="inline-block"><External href="https://queuella.com" className={BTN_GHOST_DARK}>queuella.com</External></span>
+            </div>
           </div>
         </section>
       </main>
 
       <footer className="border-t border-white/5 bg-[#050a10] py-6">
-        <div className={`${WRAP} flex flex-wrap justify-between gap-2 font-sans text-[12px] text-white/60`}>
+        <div className={`${WRAP} flex flex-wrap justify-between gap-2 text-[13px] text-white/60`}>
           <span>© {new Date().getFullYear()} Dipendra P. Yadav</span>
-          <span>Georgetown, TX</span>
+          <span>Round Rock, TX</span>
         </div>
       </footer>
     </>
