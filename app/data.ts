@@ -7,18 +7,21 @@ export const NAV_STATS = [
 
 export const BUILT = [
   { title: 'Queue and booking', body: 'Walk-in queue, appointments, a check-in kiosk and a lobby TV board, ranked server-side so every surface shows the same order.' },
-  { title: 'Point of sale', body: 'Card payments through Stripe Terminal, QR payments for markets where cards are not the default, receipts, refunds with approver controls.' },
-  { title: 'Native staff app', body: 'SwiftUI app for iPad and iPhone with PIN sign-in, push notifications and live updates, released in lockstep with the web platform.' },
+  { title: 'One checkout', body: 'A single point of sale for restaurant, retail and services: card payments on Stripe Terminal readers, cash and payment-QR tenders, tips, receipts, and refunds with approver controls.' },
+  { title: 'Restaurant and retail', body: 'A table floor plan with live status for restaurants; inventory and purchase orders for retail. Features switch on by business type.' },
+  { title: 'Native staff app', body: 'SwiftUI app for iPhone and iPad with personal PIN sign-in, push notifications and live updates, released in lockstep with the web platform.' },
+  { title: 'Staff and permissions', body: 'Role-based permissions (owner, manager, specialist, front desk), staff schedules with conflict detection, and timesheets.' },
+  { title: 'Loyalty and messaging', body: 'Points-based loyalty with rewards, email campaigns to customer segments, and opt-out handling that never mutes an appointment reminder.' },
   { title: 'Multi-country', body: 'US, Nepal and India with a tax engine, local currency handling and country-aware phone and messaging rules.' },
   { title: 'AI features', body: 'Assistive features on AWS Bedrock (insights, suggested replies) gated to paid plans and cached to keep inference cost bounded.' },
   { title: 'Security program', body: 'Designed toward SOC 2, HIPAA-readiness and PCI SAQ A: tenant isolation, audited admin access, WAF, same-origin guards. Not yet certified.' },
 ] as const;
 
 export const HIGHLIGHTS = [
-  'Strict multi-tenancy: every query is keyed by organisation, with auth resolved before any database access.',
-  'Raw SQL on PostgreSQL (RDS) with a large migration history, idempotent writes and transactional outbox-style background jobs.',
+  'Tenant isolation by design: data is keyed by organisation, and auth is resolved before database access.',
+  'Raw SQL on PostgreSQL (RDS) across 440+ schema migrations, with idempotent writes and transactional outbox-style background jobs.',
   'AWS ECS Fargate behind an ALB with WAF, SQS plus a dead-letter queue for webhooks, SES, SNS, EventBridge schedules and CloudWatch alarms.',
-  'Large automated test suite (unit plus Playwright end to end) and a CI pipeline tuned for cost.',
+  'About 3,300 automated test files, including 100+ Playwright end-to-end specs, and a CI pipeline tuned for cost.',
   'A documented findings ledger: root causes and traps are written down so the next engineer does not re-derive them.',
 ] as const;
 
@@ -40,7 +43,7 @@ export const EXPERIENCE = [
     title: 'Founder & Engineering Lead',
     company: 'Queuella',
     href: 'https://queuella.com',
-    location: 'Georgetown, TX',
+    location: 'Round Rock, TX',
     period: '2024 – Present',
     bullets: [
       'Built and run a multi-tenant queue, booking and POS platform end to end: Next.js and TypeScript on PostgreSQL, with a native Swift iOS staff app.',
@@ -96,13 +99,13 @@ export const EXPERIENCE = [
 export const AWS_CERTS = [
   {
     name: 'AWS Certified Developer – Associate',
-    issued: 'Earned Oct 2020',
+    issued: 'Earned Oct 2020 · Expired Oct 2023',
     img: 'https://images.credly.com/size/340x340/images/b9feab85-1a43-4f6c-99a5-631b88d5461b/image.png',
     href: 'https://www.credly.com/badges/94b6ba0a-48d6-47ca-8534-e91e02425f40',
   },
   {
     name: 'AWS Certified Cloud Practitioner',
-    issued: 'Earned Oct 2020',
+    issued: 'Earned Oct 2020 · Expired Oct 2023',
     img: 'https://images.credly.com/size/340x340/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png',
     href: 'https://www.credly.com/badges/cc8ce929-47ab-4cc2-b1b8-6868b4a40d46',
   },

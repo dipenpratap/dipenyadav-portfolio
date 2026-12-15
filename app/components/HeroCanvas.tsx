@@ -50,7 +50,6 @@ export default function HeroCanvas() {
     if (!ctx) return;
 
     const particles: Particle[] = [];
-    let raf: number;
     const dpr = window.devicePixelRatio || 1;
     let W = 0, H = 0, tick = 0;
 
@@ -70,11 +69,16 @@ export default function HeroCanvas() {
       particles.push({ edge: Math.floor(Math.random() * EDGES.length), t: Math.random(), speed: 0.0005 + Math.random() * 0.001 });
     }
 
-    const spawn = setInterval(() => {
-      if (particles.length < 45) {
-        particles.push({ edge: Math.floor(Math.random() * EDGES.length), t: 0, speed: 0.0005 + Math.random() * 0.001 });
-      }
-    }, 500);
+    let spawn = 0;
+    let raf = 0;
+    let inView = true;
+    const startSpawn = () => {
+      spawn = window.setInterval(() => {
+        if (particles.length < 45) {
+          particles.push({ edge: Math.floor(Math.random() * EDGES.length), t: 0, speed: 0.0005 + Math.random() * 0.001 });
+        }
+      }, 500);
+    };
 
     function nodePos(i: number) {
       const n = NODES[i];
@@ -141,8 +145,32 @@ export default function HeroCanvas() {
       raf = requestAnimationFrame(draw);
     }
 
-    draw();
-    return () => { cancelAnimationFrame(raf); clearInterval(spawn); window.removeEventListener('resize', resize); };
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      clearInterval(spawn);
+      raf = 0;
+      spawn = 0;
+    };
+    const sync = () => {
+      const shouldRun = inView && !document.hidden;
+      if (shouldRun && !raf) {
+        startSpawn();
+        draw();
+      } else if (!shouldRun && raf) stop();
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    });
+    io.observe(canvas);
+    document.addEventListener('visibilitychange', sync);
+    sync();
+    return () => {
+      stop();
+      io.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+      window.removeEventListener('resize', resize);
+    };
   }, []);
 
   return <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />;
