@@ -11,6 +11,7 @@ export function EmailLink({ className }: { className?: string }) {
 
   return (
     <a
+      data-magnetic="0.35"
       href={address ? `mailto:${address}` : '#contact'}
       className={className}
       aria-label={address ? `Email ${address}` : 'Email Dipendra'}
